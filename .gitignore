@@ -1,0 +1,5 @@
+*.swp
+*secret*
+.go_cache
+build
+.antigravitycli
