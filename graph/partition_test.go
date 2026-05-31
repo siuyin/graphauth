@@ -41,6 +41,12 @@ func TestIdentifyTenants_Deduplication(t *testing.T) {
 	if len(got) != 2 {
 		t.Errorf("expected 2 unique IDs, got %d: %v", len(got), got)
 	}
+	want := []string{"tenant-abc", "user-123"}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("index %d: expected %s, got %s", i, want[i], got[i])
+		}
+	}
 }
 
 func TestIdentifyTenants_EmptyInput(t *testing.T) {
